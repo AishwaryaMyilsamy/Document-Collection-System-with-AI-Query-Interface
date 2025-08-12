@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Status Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Status Dashboard</h1>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Customer Name</th>
+                    <th>Process Name</th>
+                    <th>Documents Submitted</th>
+                    <th>Status</th>
+                    <th>Completion %</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in data %}
+                <tr>
+                    <td>{{ row.customer_name }}</td>
+                    <td>{{ row.process_name }}</td>
+                    <td class="docs-cell">{{ row.submitted_docs }}</td>
+                    <td>
+                        <span class="status-pill status-{{ row.color }}">
+                            {{ row.status }}
+                        </span>
+                    </td>
+                    <td>
+                        <div class="completion-wrapper">
+                            <div class="completion-bar-bg">
+                            <div class="completion-bar status-{{ row.color }}" style="width: {{ row.completion_percentage ~ '%' }};"></div>
+                            </div>
+                            <div class="completion-text">{{ row.completion_percentage }}%</div>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <hr class="separator">
+
+    <!-- Navigation Links -->
+    <div class="nav-links">
+        <a href="{{ url_for('register_customer') }}">Customer Registration</a>
+        <a href="{{ url_for('upload_page') }}">Document Submission</a>
+        <span class="current">Dashboard </span>
+    </div>
+</body>
+</html>

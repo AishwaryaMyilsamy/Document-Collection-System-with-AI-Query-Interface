@@ -1,0 +1,218 @@
+/* style.css */
+
+/* ===== COMMON STYLES (used everywhere) ===== */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1, h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+button {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+    font-size: 14px;
+    border-radius: 4px;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+/* ===== REGISTRATION PAGE ===== */
+.registration-form {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+    width: 300px;
+}
+
+/* Make labels display above inputs */
+.registration-form label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.registration-form input,
+.registration-form select {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.registration-table {
+    border-collapse: collapse;
+    width: 80%;
+    background: white;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.registration-table th, 
+.registration-table td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: center;
+}
+
+.registration-table th {
+    background-color: #4CAF50;
+    color: white;
+}
+
+/* Separator after form */
+.separator {
+    width: 80%;
+    border-top: 2px solid #ccc;
+    margin: 20px 0;
+}
+
+/* ===== UPLOAD PAGE SPECIFIC ===== */
+form {
+    background-color: white;
+    padding: 20px;
+    border-radius: 6px;
+    box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 500px;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+#dynamicForm {
+    background-color: white;
+    padding: 20px;
+    border-radius: 6px;
+    box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 500px;
+}
+
+#dynamicForm h3 {
+    margin-top: 0;
+}
+
+input[type="file"] {
+    border: none;
+}
+
+/* ===== DASHBOARD PAGE ===== */
+/* Table container */
+.table-wrapper {
+    width: 95%;
+    max-width: 1200px;
+    overflow-x: auto;
+}
+
+/* Table styles */
+table {
+    border-collapse: collapse;
+    width: 100%;
+    background-color: #ffffff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+th, td {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid #e6e6e6;
+    vertical-align: middle;
+    font-size: 14px;
+}
+
+th {
+    background-color: #4CAF50;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+tr:hover {
+    background-color: #fafafa;
+}
+
+/* Documents cells smaller font */
+.docs-cell {
+    font-size: 13px;
+    color: #333;
+    max-width: 280px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Status pill */
+.status-pill {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 14px;
+    color: #222;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+/* Completion bar */
+.completion-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.completion-bar-bg {
+    width: 140px;
+    height: 12px;
+    background: #eee;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.completion-bar {
+    height: 100%;
+    width: 0%;
+}
+
+/* color classes */
+.status-red { background-color: #ffb3b3; color: #7a0000; }
+.status-yellow { background-color: #fff4b3; color: #7a5f00; }
+.status-green { background-color: #c9f7d6; color: #05400d; }
+
+/* make actual completion-bar colors slightly stronger */
+.completion-bar.status-red { background-color: #ff6666; }
+.completion-bar.status-yellow { background-color: #ffd24d; }
+.completion-bar.status-green { background-color: #39d07a; }
+
+.completion-text {
+    min-width: 38px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 13px;
+}

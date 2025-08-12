@@ -1,0 +1,11 @@
+1. Show all customers.
+2. List all processes that are currently active.
+3. List all process assignments where the status is pending.
+4. How many documents has Meera Nair submitted?
+5. Which customers are assigned to the Credit Card Application process?
+6. Show all documents submitted by Sameer Kulkarni along with their validation status.
+7. Which process has the highest completion percentage for any customer?
+8. List all customers who have submitted fewer than all required documents for their process.
+9. Show all document submissions where the validation status is pending.
+10. For the Student Loan Application process, list each customer and the number of documents they have submitted.
+11. List customers assigned to the Home Loan Application process.

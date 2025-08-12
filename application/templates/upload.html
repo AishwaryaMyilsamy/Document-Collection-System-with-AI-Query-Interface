@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Document Submission</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <h1>Document Submission</h1>
+
+  <form id="uploadForm" enctype="multipart/form-data">
+    <label for="customer">Select Customer:</label>
+    <select id="customer" name="customer" required>
+      <option value="">-- Select Customer --</option>
+      {% for c in customers %}
+        <option value="{{ c.id }}">{{ c.name }}</option>
+      {% endfor %}
+    </select>
+
+    <label for="process">Select Process:</label>
+    <select id="process" name="process" required>
+      <option value="">-- Select Process --</option>
+      {% for p in processes %}
+        <option value="{{ p.id }}">{{ p.name }}</option>
+      {% endfor %}
+    </select>
+
+    <label for="doc_type">Select Document Type:</label>
+    <select id="doc_type" name="doc_type" required>
+      <option value="">-- Select Document Type --</option>
+      {% for dt in doc_types %}
+        <option value="{{ dt.id }}">{{ dt.name }}</option>
+      {% endfor %}
+    </select>
+
+    <label for="document">Upload Document (PDF only):</label>
+    <input type="file" id="document" name="document" accept="application/pdf" required />
+
+    <button type="button" id="uploadBtn">Upload</button>
+  </form>
+
+  <hr/>
+
+  <!-- Container where required fields form will be injected -->
+  <div id="requiredFieldsForm"></div>
+
+<script>
+document.getElementById("uploadBtn").addEventListener("click", function() {
+  const form = document.getElementById("uploadForm");
+  const formData = new FormData(form);
+
+  fetch("/upload", {
+    method: "POST",
+    body: formData
+  })
+  .then(response => response.json())
+  .then(data => {
+    if(data.error){
+      alert("Error: " + data.error);
+      return;
+    }
+
+    const container = document.getElementById("requiredFieldsForm");
+    container.innerHTML = "<h3>Fill Required Fields</h3>";
+
+    // Hidden inputs to pass ids on final submit
+    container.innerHTML += `<form id="finalForm" method="POST" action="/final_submit">` +
+      `<input type="hidden" name="customer_id" value="${formData.get('customer')}">` +
+      `<input type="hidden" name="process_id" value="${formData.get('process')}">` +
+      `<input type="hidden" name="doc_type_id" value="${formData.get('doc_type')}">`;
+
+    // For each required field, create a text input
+    data.required_fields.forEach(field => {
+      container.innerHTML += `
+        <label for="${field}">${field}:</label>
+        <input type="text" name="${field}" id="${field}" required /><br/>
+      `;
+    });
+
+    container.innerHTML += `<button type="submit">Submit</button></form>`;
+  })
+  .catch(err => {
+    alert("Upload failed: " + err);
+  });
+});
+document.addEventListener("click", function(e) {
+  if (e.target && e.target.id === "finalForm") {
+  }
+});
+
+document.addEventListener("submit", function(e) {
+  if (e.target && e.target.id === "finalForm") {
+    e.preventDefault();
+
+    const form = e.target;
+    const formData = new FormData(form);
+
+    fetch("/final_submit", {
+      method: "POST",
+      body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+      if(data.success){
+        alert("Submitted successfully!");
+        window.location.reload();  
+      } else {
+        alert("Error: " + (data.error || "Unknown error"));
+      }
+    })
+    .catch(err => {
+      alert("Submit failed: " + err);
+    });
+  }
+});
+
+</script>
+<hr class="separator">
+<!-- Navigation Links -->
+<div class="nav-links">
+    <a href="{{ url_for('register_customer') }}">Customer Registration</a>
+    <span class="current">Document Submission</span>
+    <a href="{{ url_for('dashboard_page') }}">Dashboard</a>
+</div>
+
+
+</body>
+</html>
