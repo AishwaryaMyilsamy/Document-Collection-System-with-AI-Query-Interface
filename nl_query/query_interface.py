@@ -4,7 +4,7 @@ from flask import Flask, request, render_template_string
 import google.generativeai as genai
 
 # Configure Gemini API
-genai.configure(api_key=os.getenv("AIzaSyAFH9xNFslPsDYX-XBnFZIpoTmxeF1bh0M"))
+genai.configure(api_key=os.getenv("your-api-key-here")) # add your api key here - simple approach
 model = genai.GenerativeModel("gemini-2.5-flash")
 
 schema_description = """
